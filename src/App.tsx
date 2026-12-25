@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { Acerca } from './paginas/Acerca';
 import { Detalle } from './paginas/Detalle';
+import { FormularioFicha, MisMascotas } from './paginas/MisMascotas';
 import { Inicio } from './paginas/Inicio';
+import { Novedades } from './paginas/Novedades';
 import { Publicar } from './paginas/Publicar';
 
 export function App() {
@@ -15,6 +17,8 @@ export function App() {
         <Link to="/" className="marca"><img src="./icono.svg" alt="" width="46" height="46" />Husmow</Link>
         <nav aria-label="Principal">
           <NavLink to="/" end>Avisos</NavLink>
+          <NavLink to="/novedades">Novedades</NavLink>
+          <NavLink to="/mis-mascotas">Mis mascotas</NavLink>
           <NavLink to="/acerca">Cómo funciona</NavLink>
         </nav>
       </header>
@@ -24,6 +28,9 @@ export function App() {
           <Route path="/aviso/:id" element={<Detalle key={pathname} />} />
           <Route path="/perdi" element={<Publicar key="perdida" tipo="perdida" />} />
           <Route path="/encontre" element={<Publicar key="encontrada" tipo="encontrada" />} />
+          <Route path="/novedades" element={<Novedades />} />
+          <Route path="/mis-mascotas" element={<MisMascotas />} />
+          <Route path="/mis-mascotas/:id" element={<FormularioFicha key={pathname} />} />
           <Route path="/acerca" element={<Acerca />} />
           <Route path="*" element={<NoExiste />} />
         </Routes>

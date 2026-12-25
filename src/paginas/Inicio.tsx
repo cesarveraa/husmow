@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Cartel, nombreDe, titular } from '../componentes/Cartel';
 import { Mapa } from '../componentes/Mapa';
+import { Novedad } from '../componentes/Novedad';
 import { useAvisos } from '../datos/almacen';
 import { ESPECIES, ZONAS } from '../datos/catalogo';
+import { armarNovedades } from '../datos/novedades';
 
 export function Inicio() {
   const avisos = useAvisos();
@@ -28,6 +30,12 @@ export function Inicio() {
           <Link className="boton amarillo" to="/perdi">Perdí a mi mascota</Link>
           <Link className="boton menta" to="/encontre">Encontré una mascota</Link>
         </div>
+      </section>
+
+      <section className="ultimo" aria-labelledby="titulo-ultimo">
+        <h2 id="titulo-ultimo">Lo último en el barrio</h2>
+        <ul>{armarNovedades(avisos).slice(0, 3).map((n) => <li key={n.id}><Novedad novedad={n} /></li>)}</ul>
+        <Link to="/novedades">Ver todas las novedades</Link>
       </section>
 
       <section aria-label="Avisos">

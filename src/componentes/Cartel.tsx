@@ -31,13 +31,13 @@ const inclinacion = (id = '') => ([...id].reduce((s, c) => s + c.charCodeAt(0), 
 interface Props { aviso: DatosCartel; grande?: boolean; alArrancar?: () => void }
 
 export function Cartel({ aviso: a, grande = false, alArrancar }: Props) {
-  const arrancadas = Math.min(TIRITAS - 1, a.respuestas?.length ?? 0);
+  const arrancadas = Math.min(TIRITAS - 1, (a.respuestas ?? []).filter((r) => a.tipo === 'encontrada' || r.punto).length);
   const accion = a.tipo === 'perdida' ? 'La vi' : 'Es mía';
   const Titulo = grande ? 'h1' : 'h2';
   const tiras = (
     <span className="tiritas" aria-hidden="true">
       {Array.from({ length: TIRITAS }, (_, i) => (
-        // Cada respuesta se lleva una tirita, desde los bordes hacia adentro.
+        // Cada avistamiento se lleva una tirita, desde los bordes hacia adentro.
         <span key={i} className={(i < TIRITAS / 2 ? 2 * i : 2 * (TIRITAS - 1 - i) + 1) < arrancadas ? 'arrancada' : ''}>
           <b>{accion}</b>{grande && <small>{a.contacto}</small>}
         </span>

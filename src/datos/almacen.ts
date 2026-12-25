@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { crearEjemplos } from './ejemplos';
 import { aFecha } from './fechas';
-import type { Aviso, Respuesta } from './tipos';
+import type { Aviso, Ficha, Respuesta } from './tipos';
 
 /**
  * La demostración no tiene servidor: los avisos de ejemplo vienen con la página
@@ -13,14 +13,17 @@ interface Guardado {
   propios: Aviso[];
   /** Respuestas agregadas a los avisos de ejemplo. */
   respuestas: Record<string, Respuesta[]>;
+  /** Avisos a los que esta persona está atenta. */
+  atento: string[];
+  fichas: Ficha[];
 }
 
 function leer(): Guardado {
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE) ?? '') as Partial<Guardado>;
-    return { propios: g.propios ?? [], respuestas: g.respuestas ?? {} };
+    return { propios: g.propios ?? [], respuestas: g.respuestas ?? {}, atento: g.atento ?? [], fichas: g.fichas ?? [] };
   } catch {
-    return { propios: [], respuestas: {} };
+    return { propios: [], respuestas: {}, atento: [], fichas: [] };
   }
 }
 
@@ -46,8 +49,26 @@ function guardar(nuevo: Guardado) {
   oyentes.forEach((f) => f());
 }
 
-export function useAvisos(): Aviso[] {
-  return useSyncExternalStore((f) => { oyentes.add(f); return () => oyentes.delete(f); }, () => avisos);
+const suscribir = (f: () => void) => { oyentes.add(f); return () => { oyentes.delete(f); }; };
+
+export const useAvisos = (): Aviso[] => useSyncExternalStore(suscribir, () => avisos);
+export const useAtento = (): string[] => useSyncExternalStore(suscribir, () => guardado.atento);
+export const useFichas = (): Ficha[] => useSyncExternalStore(suscribir, () => guardado.fichas);
+
+export function cambiarAtento(id: string) {
+  const { atento } = guardado;
+  guardar({ ...guardado, atento: atento.includes(id) ? atento.filter((x) => x !== id) : [...atento, id] });
+}
+
+/** Crea la ficha, o reemplaza la que tenga el mismo id. */
+export function guardarFicha(datos: Omit<Ficha, 'id'>, id: string = crypto.randomUUID()) {
+  const nueva = { ...datos, id };
+  const existe = guardado.fichas.some((x) => x.id === id);
+  guardar({ ...guardado, fichas: existe ? guardado.fichas.map((x) => (x.id === id ? nueva : x)) : [...guardado.fichas, nueva] });
+}
+
+export function borrarFicha(id: string) {
+  guardar({ ...guardado, fichas: guardado.fichas.filter((x) => x.id !== id) });
 }
 
 export function publicar(datos: Omit<Aviso, 'id' | 'respuestas' | 'propio'>): string {
@@ -65,10 +86,10 @@ export function responder(id: string, datos: Omit<Respuesta, 'id' | 'fecha'>) {
   }
 }
 
-export function marcarReunida(id: string) {
-  guardar({ ...guardado, propios: guardado.propios.map((a) => (a.id === id ? { ...a, reunida: aFecha(new Date()) } : a)) });
+export function marcarReunida(id: string, historia: string) {
+  guardar({ ...guardado, propios: guardado.propios.map((a) => (a.id === id ? { ...a, reunida: aFecha(new Date()), historia: historia || undefined } : a)) });
 }
 
 export function borrar(id: string) {
-  guardar({ ...guardado, propios: guardado.propios.filter((a) => a.id !== id) });
+  guardar({ ...guardado, propios: guardado.propios.filter((a) => a.id !== id), atento: guardado.atento.filter((x) => x !== id) });
 }

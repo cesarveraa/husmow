@@ -4,7 +4,7 @@ import { NoExiste } from '../App';
 import { Cartel, nombreDe, titular } from '../componentes/Cartel';
 import { ElegirLugar } from '../componentes/ElegirLugar';
 import { Mapa, type Marca } from '../componentes/Mapa';
-import { borrar, marcarReunida, responder, useAvisos } from '../datos/almacen';
+import { borrar, cambiarAtento, marcarReunida, responder, useAtento, useAvisos } from '../datos/almacen';
 import { buscarCoincidencias } from '../datos/coincidencias';
 import { fechaLarga, haceCuanto } from '../datos/fechas';
 import type { Aviso } from '../datos/tipos';
@@ -20,7 +20,12 @@ function Contenido({ aviso: a, avisos }: { aviso: Aviso; avisos: Aviso[] }) {
   const navegar = useNavigate();
   const formulario = useRef<HTMLDialogElement>(null);
   const confirmar = useRef<HTMLDialogElement>(null);
+  const volvio = useRef<HTMLDialogElement>(null);
   const [estado, setEstado] = useState('');
+  const atento = useAtento().includes(a.id);
+  const atentos = (a.atentos ?? 0) + Number(atento);
+  const vistas = a.respuestas.filter((r) => r.punto);
+  const mensajes = a.respuestas.filter((r) => !r.punto);
   const perdida = a.tipo === 'perdida';
   const coincidencias = buscarCoincidencias(a, avisos);
   const marcas: Marca[] = [
@@ -42,6 +47,12 @@ function Contenido({ aviso: a, avisos }: { aviso: Aviso; avisos: Aviso[] }) {
       <title>{`${titular(a)}: ${nombreDe(a)} | Husmow`}</title>
       <div className="columna-cartel">
         <Cartel aviso={a} grande alArrancar={() => formulario.current?.showModal()} />
+        {!a.reunida && (
+          <div className="atentos no-imprimir">
+            <button type="button" className={`boton ${atento ? 'menta' : 'blanco'}`} aria-pressed={atento} onClick={() => cambiarAtento(a.id)}>Estoy atento</button>
+            <p>{atentos === 0 ? 'Nadie está mirando por la zona todavía.' : atentos === 1 ? '1 vecino está mirando por la zona.' : `${atentos} vecinos están mirando por la zona.`}</p>
+          </div>
+        )}
         <div className="acciones no-imprimir">
           <button type="button" className="boton blanco" onClick={() => window.print()}>Imprimir cartel</button>
           <button type="button" className="boton blanco" onClick={copiarEnlace}>Copiar enlace</button>
@@ -54,9 +65,17 @@ function Contenido({ aviso: a, avisos }: { aviso: Aviso; avisos: Aviso[] }) {
           <section className="hoja">
             <h2>Este aviso es tuyo</h2>
             <div className="acciones">
-              {!a.reunida && <button type="button" className="boton" onClick={() => { marcarReunida(a.id); setEstado('Qué alegría. El cartel ahora dice que ya está en casa.'); }}>Ya está en casa</button>}
+              {!a.reunida && <button type="button" className="boton" onClick={() => volvio.current?.showModal()}>Ya está en casa</button>}
               <button type="button" className="boton borde" onClick={() => confirmar.current?.showModal()}>Borrar aviso</button>
             </div>
+          </section>
+        )}
+
+        {a.historia && (
+          <section className="hoja historia">
+            <h2>Cómo volvió</h2>
+            <p>{a.historia}</p>
+            <p>{a.contacto}, {fechaLarga(a.reunida!)}</p>
           </section>
         )}
 
@@ -83,19 +102,42 @@ function Contenido({ aviso: a, avisos }: { aviso: Aviso; avisos: Aviso[] }) {
           <Mapa nombre="Mapa del aviso" marcas={marcas} ruta />
           <ol className="recorrido">
             <li><strong>{perdida ? 'Se perdió' : 'La encontraron'} en {a.zona}</strong><span>{fechaLarga(a.fecha)}</span></li>
-            {a.respuestas.map((r) => (
+            {vistas.map((r) => (
               <li key={r.id}>
-                <strong>{r.zona ? `Vista en ${r.zona}` : 'Mensaje'}, {haceCuanto(r.fecha)}</strong>
+                <strong>Vista en {r.zona}, {haceCuanto(r.fecha)}</strong>
                 <p>{r.texto}</p><span>{r.nombre}</span>
               </li>
             ))}
           </ol>
           {!a.reunida && <button type="button" className="boton" onClick={() => formulario.current?.showModal()}>{perdida ? 'La vi, quiero avisar' : 'Creo que es mía'}</button>}
         </section>
+
+        <section className="hoja conversacion">
+          <h2>Conversación</h2>
+          {mensajes.length > 0 ? (
+            <ul>{mensajes.map((r) => <li key={r.id}><p>{r.texto}</p><span>{r.nombre}, {haceCuanto(r.fecha)}</span></li>)}</ul>
+          ) : <p>{a.reunida ? 'Nadie escribió en este aviso.' : 'Escribe si puedes ayudar a buscar, pegar carteles o avisar en tu edificio.'}</p>}
+          <Comentar aviso={a} />
+        </section>
       </div>
 
       <dialog ref={formulario} className="hoja" aria-labelledby="titulo-respuesta">
         <Responder aviso={a} alTerminar={(mensaje) => { formulario.current?.close(); if (mensaje) setEstado(mensaje); }} />
+      </dialog>
+      <dialog ref={volvio} className="hoja" aria-labelledby="titulo-volvio">
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          marcarReunida(a.id, String(new FormData(e.currentTarget).get('historia')).trim());
+          volvio.current?.close();
+          setEstado('Qué alegría. El cartel ahora dice que ya está en casa.');
+        }}>
+          <h2 id="titulo-volvio">¡Volvió a casa!</h2>
+          <label>¿Cómo fue? (opcional)<textarea name="historia" rows={3} maxLength={280} placeholder="Dónde estaba y quién ayudó. Le sirve a quien todavía busca" /></label>
+          <div className="acciones">
+            <button className="boton">Marcar que volvió</button>
+            <button type="button" className="boton borde" onClick={() => volvio.current?.close()}>Cancelar</button>
+          </div>
+        </form>
       </dialog>
       <dialog ref={confirmar} className="hoja angosta" aria-labelledby="titulo-borrar">
         <h2 id="titulo-borrar">¿Borrar el aviso de {nombreDe(a)}?</h2>
@@ -106,6 +148,29 @@ function Contenido({ aviso: a, avisos }: { aviso: Aviso; avisos: Aviso[] }) {
         </div>
       </dialog>
     </article>
+  );
+}
+
+function Comentar({ aviso: a }: { aviso: Aviso }) {
+  const [error, setError] = useState('');
+  function enviar(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const datos = new FormData(e.currentTarget);
+    try {
+      responder(a.id, { nombre: String(datos.get('nombre')).trim() || 'Alguien del barrio', texto: String(datos.get('texto')).trim() });
+      e.currentTarget.reset();
+      setError('');
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+  return (
+    <form onSubmit={enviar}>
+      <label>Tu mensaje<textarea name="texto" required rows={2} maxLength={300} /></label>
+      <label>Tu nombre (opcional)<input name="nombre" maxLength={40} autoComplete="given-name" /></label>
+      {error && <p className="error" role="alert">{error}</p>}
+      <button className="boton borde">Escribir</button>
+    </form>
   );
 }
 

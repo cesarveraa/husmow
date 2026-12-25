@@ -7,6 +7,7 @@ import 'leaflet/dist/leaflet.css';
 import './estilos/base.css';
 import './estilos/cartel.css';
 import './estilos/paginas.css';
+import './estilos/barrio.css';
 import './estilos/impresion.css';
 import { App } from './App';
 

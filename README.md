@@ -15,11 +15,14 @@ Cada aviso es un cartel de los que se pegan en la calle, con tiritas para arranc
 - **Ver avisos parecidos**, con los motivos de cada coincidencia.
 - **Imprimir el cartel** en una hoja, con las tiritas y el contacto.
 - **Filtrar** por tipo, animal y zona, en carteles o en el mapa.
-- **Marcar que ya está en casa.**
+- **Conversar en cada aviso**, para dejar una pista u organizar la búsqueda, y marcar «Estoy atento».
+- **Ver las novedades del barrio**: se perdió, la vieron, alguien escribió, volvió a casa. Salen solas de los avisos.
+- **Guardar la ficha de tu mascota** antes de que se pierda. Si pasa, su cartel ya viene lleno.
+- **Marcar que ya está en casa** y contar cómo volvió.
 
-| Aviso y recorrido | Publicar | En el celular |
+| Aviso y recorrido | Novedades del barrio | En el celular |
 | :---: | :---: | :---: |
-| ![Aviso de Toby](docs/aviso.png) | ![Formulario](docs/publicar.png) | <img src="docs/celular.png" alt="En el celular" width="220"> |
+| ![Aviso de Toby](docs/aviso.png) | ![Novedades del barrio](docs/novedades.png) | <img src="docs/celular.png" alt="En el celular" width="220"> |
 
 ## Cómo se buscan las parecidas
 
@@ -52,7 +55,7 @@ npm install
 npm run dev
 ```
 
-`npm test` corre las pruebas de las coincidencias y las fechas, y `npm run build` deja la página lista en `dist/`.
+`npm test` corre las pruebas de las coincidencias, las novedades y las fechas, y `npm run build` deja la página lista en `dist/`.
 
 Está hecho con React, TypeScript, Vite y Leaflet. El mapa es de [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
@@ -60,20 +63,22 @@ Está hecho con React, TypeScript, Vite y Leaflet. El mapa es de [OpenStreetMap]
 
 ```text
 src/
-  datos/         avisos de ejemplo, coincidencias, fechas, fotos y guardado
-  componentes/   cartel, retrato dibujado y mapas
-  paginas/       inicio, aviso, publicar y cómo funciona
+  datos/         avisos de ejemplo, coincidencias, novedades, fechas, fotos y guardado
+  componentes/   cartel, novedad, señas, retrato dibujado y mapas
+  paginas/       inicio, aviso, publicar, novedades, mis mascotas y cómo funciona
   estilos/       estilos de pantalla y de impresión
 ```
 
 ## Historia
 
-Husmow empezó en 2023 como proyecto de la universidad: una red social con perfiles de mascotas, publicaciones, comentarios y chat, hecha con MongoDB, Express, React y Node. Esta versión vuelve a la idea central, encontrar mascotas perdidas. Se agregó un diseño nuevo, los dibujos, el recorrido en el mapa, las coincidencias y el cartel para imprimir.
+Husmow empezó en 2023 como proyecto de la universidad: una red social con perfiles de mascotas, publicaciones, comentarios y chat, hecha con MongoDB, Express, React y Node. En 2024 se presentó en la FUNCTEC, la feria de ciencia y tecnología de la UCB.
+
+Esta versión se queda con lo que ayuda a encontrar a una mascota: el muro pasó a ser las novedades del barrio, los perfiles son fichas que se convierten en cartel, y los comentarios son la conversación de cada aviso. Se agregó un diseño nuevo, los dibujos, el recorrido en el mapa, las coincidencias y el cartel para imprimir.
 
 ## Límites
 
 - Es una demostración sin servidor: lo que publiques queda en tu navegador y nadie más lo ve.
-- No hay cuentas ni mensajes entre personas.
+- No hay cuentas ni mensajes privados. Los vecinos y los mensajes de los avisos de ejemplo son inventados.
 - Las zonas de la lista son de La Paz, con ubicaciones aproximadas.
 - Se probó en Chrome, en tamaño de escritorio y de celular.
 
