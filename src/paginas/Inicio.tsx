@@ -23,23 +23,18 @@ export function Inicio() {
   return (
     <>
       <title>Husmow: mascotas perdidas y encontradas</title>
-      <section className="portada">
-        <h1>¿La viste por tu calle?</h1>
-        <p>Avisos de mascotas perdidas y encontradas en La Paz. Si viste a alguna, arranca una tirita de su cartel y cuéntalo.</p>
-        <div className="acciones">
-          <Link className="boton amarillo" to="/perdi">Perdí a mi mascota</Link>
-          <Link className="boton menta" to="/encontre">Encontré una mascota</Link>
-        </div>
-      </section>
+      <div className="muro">
+        <section className="portada">
+          <img src="./icono.svg" alt="" width="56" height="56" />
+          <h1>¿La viste por tu calle?</h1>
+          <p>Avisos de mascotas perdidas y encontradas en La Paz. Si viste a alguna, arranca una tirita de su cartel y cuéntalo.</p>
+          <div className="acciones">
+            <Link className="boton" to="/perdi">Perdí a mi mascota</Link>
+            <Link className="boton menta" to="/encontre">Encontré una mascota</Link>
+          </div>
+        </section>
 
-      <section className="ultimo" aria-labelledby="titulo-ultimo">
-        <h2 id="titulo-ultimo">Lo último en el barrio</h2>
-        <ul>{armarNovedades(avisos).slice(0, 3).map((n) => <li key={n.id}><Novedad novedad={n} /></li>)}</ul>
-        <Link to="/novedades">Ver todas las novedades</Link>
-      </section>
-
-      <section aria-label="Avisos">
-        <div className="filtros">
+        <div className="filtros hoja">
           <label>Avisos
             <select value={f('tipo')} onChange={(e) => cambiar('tipo', e.target.value)}>
               <option value="">Todos</option><option value="perdida">Perdidas</option><option value="encontrada">Encontradas</option><option value="reunida">Ya en casa</option>
@@ -59,6 +54,7 @@ export function Inicio() {
           <p role="status">{visibles.length === 1 ? '1 aviso' : `${visibles.length} avisos`}</p>
         </div>
 
+        <section className="avisos" aria-label="Avisos">
         {visibles.length === 0 ? (
           <div className="hoja angosta">
             <h2>No hay avisos así</h2>
@@ -78,7 +74,14 @@ export function Inicio() {
             ))}
           </ul>
         )}
-      </section>
+        </section>
+
+        <aside className="ultimo hoja" aria-labelledby="titulo-ultimo">
+          <h2 id="titulo-ultimo">Lo último en el barrio</h2>
+          <ul>{armarNovedades(avisos).slice(0, 5).map((n) => <li key={n.id}><Novedad novedad={n} /></li>)}</ul>
+          <Link className="boton borde ancho" to="/novedades">Ver todas las novedades</Link>
+        </aside>
+      </div>
     </>
   );
 }

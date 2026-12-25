@@ -4,7 +4,10 @@
   body, #raiz { background: #fff; min-height: 0; display: block; }
   .cabecera, .pie, .no-imprimir, dialog { display: none !important; }
   main, .detalle, .columna-cartel { display: block; padding: 0; margin: 0; max-width: none; }
-  .cartel.grande { filter: none; outline: 2px solid var(--tinta); break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cartel.grande { filter: none; outline: 1px dashed var(--gris); border-radius: 0; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .grande .figura { aspect-ratio: auto; height: 9.5cm; }
-  .tiritas .arrancada { clip-path: none; color: inherit; border-color: var(--tinta); }
+  .tiritas .arrancada { clip-path: none; color: var(--letra); }
+  .grande .titular { font-size: 2.6rem; }
+  .tiritas { gap: 0; }
+  .tiritas > span { border-radius: 0; outline: 1px dashed var(--gris); }
 }

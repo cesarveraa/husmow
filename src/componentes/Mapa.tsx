@@ -49,7 +49,7 @@ export function Mapa({ marcas, nombre, ruta = false, alTocar }: Props) {
   useEffect(() => {
     const [m, c] = [mapa.current!, capa.current!];
     c.clearLayers();
-    if (ruta && marcas.length > 1) L.polyline(marcas.map((x) => x.punto), { color: '#6d1a9c', weight: 4, dashArray: '2 9' }).addTo(c);
+    if (ruta && marcas.length > 1) L.polyline(marcas.map((x) => x.punto), { color: '#7b12b0', weight: 4, dashArray: '2 9' }).addTo(c);
     for (const x of marcas) {
       const texto = document.createElement('span');
       texto.textContent = x.texto;

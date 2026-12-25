@@ -13,15 +13,15 @@ export function App() {
 
   return (
     <>
-      <header className="cabecera">
-        <Link to="/" className="marca"><img src="./icono.svg" alt="" width="46" height="46" />Husmow</Link>
+      <header className="cabecera"><div>
+        <Link to="/" className="marca"><img src="./icono.svg" alt="" width="38" height="38" />Husmow</Link>
         <nav aria-label="Principal">
           <NavLink to="/" end>Avisos</NavLink>
           <NavLink to="/novedades">Novedades</NavLink>
           <NavLink to="/mis-mascotas">Mis mascotas</NavLink>
           <NavLink to="/acerca">Cómo funciona</NavLink>
         </nav>
-      </header>
+      </div></header>
       <main>
         <Routes>
           <Route path="/" element={<Inicio />} />

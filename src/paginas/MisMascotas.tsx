@@ -26,7 +26,7 @@ export function MisMascotas() {
               <h2>{f.nombre}</h2>
               <p>Vive en {f.zona}</p>
               <div className="acciones">
-                <Link className="boton amarillo" to={`/perdi?ficha=${f.id}`}>Se perdió</Link>
+                <Link className="boton" to={`/perdi?ficha=${f.id}`}>Se perdió</Link>
                 <Link className="boton borde" to={`/mis-mascotas/${f.id}`}>Cambiar señas</Link>
               </div>
             </li>

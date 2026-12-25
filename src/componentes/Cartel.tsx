@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { COLORES, ESPECIES, SEXOS, TAMANOS } from '../datos/catalogo';
 import { haceCuanto } from '../datos/fechas';
 import type { Aviso } from '../datos/tipos';
@@ -25,9 +24,6 @@ export function aspectoEnTexto(a: DatosCartel): string {
   return `${c1} con rayas de color ${c2}`;
 }
 
-// Inclinación fija por aviso, como los carteles pegados a mano.
-const inclinacion = (id = '') => ([...id].reduce((s, c) => s + c.charCodeAt(0), 0) % 5) * 0.6 - 1.2;
-
 interface Props { aviso: DatosCartel; grande?: boolean; alArrancar?: () => void }
 
 export function Cartel({ aviso: a, grande = false, alArrancar }: Props) {
@@ -45,7 +41,7 @@ export function Cartel({ aviso: a, grande = false, alArrancar }: Props) {
     </span>
   );
   return (
-    <div className={`cartel ${a.reunida ? 'reunida' : a.tipo} ${grande ? 'grande' : ''}`} style={{ '--giro': `${grande ? 0 : inclinacion(a.id)}deg` } as CSSProperties}>
+    <div className={`cartel ${a.reunida ? 'reunida' : a.tipo} ${grande ? 'grande' : ''}`}>
       <p className="titular">{titular(a)}</p>
       <div className="figura">
         {a.foto ? <img src={a.foto} alt={`Foto de ${nombreDe(a)}`} /> : <Retrato {...a} titulo={`Dibujo de ${nombreDe(a)}: ${ESPECIES[a.especie].toLowerCase()} ${aspectoEnTexto(a)}`} />}
