@@ -67,11 +67,14 @@ src/
   componentes/   cartel, novedad, señas, retrato dibujado y mapas
   paginas/       inicio, aviso, publicar, novedades, mis mascotas y cómo funciona
   estilos/       estilos de pantalla y de impresión
+version-original/  la red social de 2023, con su servidor y su chat
 ```
 
 ## Historia
 
-Husmow empezó en 2023 como proyecto de la universidad: una red social con perfiles de mascotas, publicaciones, comentarios y chat, hecha con MongoDB, Express, React y Node. En 2024 se presentó en la FUNCTEC, la feria de ciencia y tecnología de la UCB.
+Husmow empezó en 2023 como proyecto de la universidad: una red social con perfiles de mascotas, publicaciones, comentarios y chat, hecha con MongoDB, Express, React y Node. En 2024 se presentó en la FUNCTEC, la feria de ciencia y tecnología de la UCB. Ese código está en [`version-original/`](version-original/) y todavía se puede correr.
+
+![Versión original](docs/version-original.png)
 
 Esta versión se queda con lo que ayuda a encontrar a una mascota: el muro pasó a ser las novedades del barrio, los perfiles son fichas que se convierten en cartel, y los comentarios son la conversación de cada aviso. Se agregó un diseño nuevo, los dibujos, el recorrido en el mapa, las coincidencias y el cartel para imprimir.
 
