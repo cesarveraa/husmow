@@ -1,0 +1,47 @@
+/* Fotocopia en papel de color, engrapada, con tiritas para arrancar. */
+.cartel { --alto: 5.6rem; position: relative; background: linear-gradient(var(--papel-cartel) 0 0) top / 100% calc(100% - var(--alto) + 1px) no-repeat; rotate: var(--giro); text-align: center; padding-top: 1.7rem; color: var(--tinta); filter: drop-shadow(0 3px 0 rgb(35 8 56 / .45)); }
+.cartel.perdida { --papel-cartel: var(--amarillo); }
+.cartel.encontrada { --papel-cartel: var(--menta); }
+.cartel.reunida { --papel-cartel: var(--rosa); --alto: 0px; padding-bottom: 1.4rem; }
+.cartel::before, .cartel::after { content: ''; position: absolute; top: .65rem; width: 1.5rem; height: 4px; border-radius: 2px; background: #8c8798; border-bottom: 1px solid #58526a; }
+.cartel::before { left: 1.1rem; rotate: -8deg; }
+.cartel::after { right: 1.1rem; rotate: 6deg; }
+
+.titular { font: 400 clamp(1.7rem, 11cqi, 5rem)/1 var(--titulos); text-transform: uppercase; padding: 0 .8rem; text-wrap: balance; }
+.cartel.reunida .titular { font-size: clamp(1.4rem, 8cqi, 3.6rem); }
+.figura { margin: .8rem 1.1rem .7rem; background: var(--papel); border: 4px solid var(--tinta); display: grid; align-items: end; overflow: hidden; aspect-ratio: 6 / 5; }
+.figura .retrato { width: 100%; height: 100%; padding-top: 6%; margin-bottom: -4px; display: block; }
+.figura img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+.nombre { font-size: 1.5rem; padding: 0 1rem; overflow-wrap: anywhere; }
+.lugar { font-weight: 650; padding: .15rem 1rem 1rem; }
+
+.tiritas { display: flex; border-top: 2px dashed var(--tinta); height: var(--alto); }
+.tiritas > span { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .1rem; writing-mode: vertical-rl; border-left: 2px solid var(--tinta); background: var(--papel-cartel); overflow: hidden; line-height: 1.05; transform-origin: top; transition: transform .15s ease-out; }
+.tiritas > span:first-child { border-left: 0; }
+.tiritas b { font-weight: 750; font-size: .98rem; }
+.tiritas small { font-size: .88rem; max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tiritas .arrancada { clip-path: polygon(0 0, 100% 0, 100% 9%, 74% 4%, 48% 13%, 22% 5%, 0 11%); color: transparent; border-color: transparent; }
+.arrancar { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.arrancar:focus-visible { outline: 4px solid #fff; }
+
+.pared { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 2.4rem clamp(1.4rem, 3vw, 2.4rem); align-items: start; }
+.pared li { container-type: inline-size; }
+.pared a { display: block; text-decoration: none; }
+@media (hover: hover) {
+  a:hover > .cartel .tiritas > span:nth-child(4), .arrancar:hover .tiritas > span:nth-child(4) { transform: rotate(-7deg) translateY(5px); }
+  a:hover > .cartel .nombre { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+}
+
+.cartel.grande { padding-top: 2.2rem; }
+.cartel.grande:not(.reunida) { --alto: 8.2rem; }
+.grande .figura { margin-inline: 1.6rem; }
+.grande .nombre { font-size: clamp(1.6rem, 8cqi, 2.6rem); }
+.grande .lugar { font-size: 1.2rem; }
+.descripcion { padding: 0 1.6rem 1rem; font-size: 1.1rem; text-wrap: pretty; overflow-wrap: anywhere; }
+.grande dl { margin: 0 1.6rem 1.3rem; border-top: 2px solid var(--tinta); text-align: left; }
+.grande dl div { display: flex; gap: 1rem; padding: .35rem 0; border-bottom: 2px solid var(--tinta); }
+.grande dt { flex: 0 0 5.5rem; font-weight: 750; }
+.grande dd { overflow-wrap: anywhere; min-width: 0; }
+
+
+@media (prefers-reduced-motion: reduce) { .tiritas > span { transition: none; } }

@@ -1,0 +1,88 @@
+# Husmow
+
+Avisos de mascotas perdidas y encontradas. El nombre viene de **«Have U Seen Me-ow?»**.
+
+Cada aviso es un cartel de los que se pegan en la calle, con tiritas para arrancar. Si viste a la mascota, arrancas una y cuentas dónde; el lugar se suma a su recorrido en el mapa.
+
+**[Ver la demostración](https://cesarveraa.github.io/husmow/)** (con mascotas y personas inventadas)
+
+![Pared de avisos](docs/inicio.png)
+
+## Qué se puede hacer
+
+- **Publicar un aviso** de una mascota perdida o encontrada. Si no hay foto, el cartel usa un dibujo que se arma con sus señas: animal, color, marcas y orejas.
+- **Avisar que la viste**, marcando el lugar en el mapa.
+- **Ver avisos parecidos**, con los motivos de cada coincidencia.
+- **Imprimir el cartel** en una hoja, con las tiritas y el contacto.
+- **Filtrar** por tipo, animal y zona, en carteles o en el mapa.
+- **Marcar que ya está en casa.**
+
+| Aviso y recorrido | Publicar | En el celular |
+| :---: | :---: | :---: |
+| ![Aviso de Toby](docs/aviso.png) | ![Formulario](docs/publicar.png) | <img src="docs/celular.png" alt="En el celular" width="220"> |
+
+## Cómo se buscan las parecidas
+
+Cada aviso se compara con los del tipo contrario. Se descartan los de otro animal y los de una mascota encontrada antes de que la otra se perdiera. El resto suma puntos, hasta 100:
+
+| Seña | Puntos |
+| --- | ---: |
+| Color principal | hasta 30 |
+| Distancia al lugar donde se perdió o donde la vieron | hasta 25 |
+| Marcas y su color | hasta 15 |
+| Tamaño | hasta 10 |
+| Días entre un aviso y otro | hasta 10 |
+| Orejas | 5 |
+| Sexo | 5, o resta 15 si es distinto |
+
+Desde 55 puntos se muestra como parecida. Los pesos los elegimos a mano, no salen de datos reales; por eso la página siempre dice en qué coincide y deja la decisión a la persona. El código está en [`src/datos/coincidencias.ts`](src/datos/coincidencias.ts).
+
+## La IA de las fotos
+
+En el proyecto original, una IA revisaba si en la foto de cada publicación nueva había una mascota. **Ese modelo ya no está disponible y no viene en este repositorio**: esta versión acepta cualquier imagen. En [`src/datos/foto.ts`](src/datos/foto.ts) está comentado el lugar donde se conectaría uno nuevo.
+
+## Correrlo en tu computadora
+
+Con Node.js 22 o más nuevo:
+
+```bash
+git clone https://github.com/cesarveraa/husmow.git
+cd husmow
+npm install
+npm run dev
+```
+
+`npm test` corre las pruebas de las coincidencias y las fechas, y `npm run build` deja la página lista en `dist/`.
+
+Está hecho con React, TypeScript, Vite y Leaflet. El mapa es de [OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+## Estructura
+
+```text
+src/
+  datos/         avisos de ejemplo, coincidencias, fechas, fotos y guardado
+  componentes/   cartel, retrato dibujado y mapas
+  paginas/       inicio, aviso, publicar y cómo funciona
+  estilos/       estilos de pantalla y de impresión
+```
+
+## Historia
+
+Husmow empezó en 2023 como proyecto de la universidad: una red social con perfiles de mascotas, publicaciones, comentarios y chat, hecha con MongoDB, Express, React y Node. Esta versión vuelve a la idea central, encontrar mascotas perdidas. Se agregó un diseño nuevo, los dibujos, el recorrido en el mapa, las coincidencias y el cartel para imprimir.
+
+## Límites
+
+- Es una demostración sin servidor: lo que publiques queda en tu navegador y nadie más lo ve.
+- No hay cuentas ni mensajes entre personas.
+- Las zonas de la lista son de La Paz, con ubicaciones aproximadas.
+- Se probó en Chrome, en tamaño de escritorio y de celular.
+
+## Equipo
+
+- Cesar Vera
+- Ignacio Garcia
+- Christian Mendoza
+
+## Contacto
+
+Cesar Vera: [LinkedIn](https://www.linkedin.com/in/cesar-mateo-vera) o [cesar.vera.andrade@gmail.com](mailto:cesar.vera.andrade@gmail.com).

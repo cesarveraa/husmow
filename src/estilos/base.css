@@ -1,0 +1,70 @@
+:root {
+  --morado: #6d1a9c;
+  --tinta: #32104d;
+  --amarillo: #ffe14d;
+  --menta: #9fecc0;
+  --rosa: #ffbdd3;
+  --papel: #fffdf8;
+  --titulos: 'Bowlby One', Impact, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; min-height: 100vh; background: var(--morado); color: var(--tinta); font: 450 1.06rem/1.5 'Atkinson Hyperlegible Next Variable', 'Segoe UI', sans-serif; }
+#raiz { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; width: 100%; max-width: 84rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem; }
+h1, h2 { font-family: var(--titulos); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); }
+h2 { font-size: 1.35rem; }
+p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--amarillo); outline-offset: 3px; }
+.hoja :focus-visible, .cartel:focus-visible, .boton:focus-visible { outline-color: var(--tinta); }
+
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; width: 100%; max-width: 84rem; margin: 0 auto; padding: 1.2rem clamp(1rem, 4vw, 3rem); color: #fff; }
+.marca { display: flex; align-items: center; gap: .6rem; font: 400 1.7rem/1 var(--titulos); text-decoration: none; }
+.marca img { border: 3px solid #fff; border-radius: 50%; }
+nav { display: flex; gap: .4rem; }
+nav a { padding: .6rem .8rem; text-decoration: none; font-weight: 650; border-radius: 8px; }
+nav a:hover { background: #5a1284; }
+nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.pie { background: var(--tinta); color: #fff; padding: 1.4rem clamp(1rem, 4vw, 3rem); text-align: center; }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .5rem 1.2rem; border: 3px solid var(--tinta); border-radius: 8px; background: var(--tinta); color: #fff; font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; }
+.boton:hover { background: #4b1a70; }
+.boton.amarillo { background: var(--amarillo); color: var(--tinta); }
+.boton.menta { background: var(--menta); color: var(--tinta); }
+.boton.blanco, .boton.borde { background: var(--papel); color: var(--tinta); }
+.boton.amarillo:hover, .boton.menta:hover, .boton.blanco:hover, .boton.borde:hover { background: #fff; }
+.boton.ancho { width: 100%; min-height: 3.5rem; font-size: 1.2rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+.hoja { background: var(--papel); padding: clamp(1.1rem, 3vw, 2rem); border-radius: 4px; }
+.hoja.angosta { max-width: 34rem; margin-inline: auto; display: grid; gap: 1rem; justify-items: start; }
+.hoja.texto { max-width: 44rem; margin: 0 auto; }
+.hoja.texto h2 { margin: 1.8rem 0 .4rem; }
+.hoja.texto h1 { margin-bottom: 1rem; }
+
+label { display: grid; gap: .3rem; font-weight: 700; }
+input, select, textarea { width: 100%; min-height: 2.9rem; padding: .55rem .7rem; border: 2px solid var(--tinta); border-radius: 6px; background: #fff; color: inherit; font: inherit; font-weight: 450; }
+textarea { resize: vertical; }
+::placeholder { color: #6e5a7d; opacity: 1; }
+.ayuda { color: #5b4470; font-size: .98rem; }
+.error { background: #ffe0e0; border: 2px solid #b3202d; color: #8d1420; padding: .7rem 1rem; border-radius: 6px; font-weight: 650; }
+
+dialog { border: 0; width: min(38rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); color: inherit; }
+dialog:not([open]) { display: none !important; }
+dialog::backdrop { background: rgb(35 8 56 / .72); }
+dialog form { display: grid; gap: 1rem; }
+dialog .mapa { height: 13rem; }
+
+.mapa { height: 20rem; border: 3px solid var(--tinta); border-radius: 6px; font-family: inherit; z-index: 0; }
+.mapa-grande .mapa { height: min(38rem, 75vh); }
+.pin { position: absolute; left: 1px; top: 0; width: 28px; height: 28px; border: 3px solid var(--tinta); border-radius: 50% 50% 50% 4px; rotate: -45deg; background: var(--morado); }
+.pin::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--tinta); }
+.pin.perdida { background: var(--amarillo); }
+.pin.encontrada { background: var(--menta); }
+.pin.reunida { background: var(--rosa); }
+.pin.visto, .pin.elegido { background: #fff; }
+.leaflet-tooltip { font: 650 .95rem 'Atkinson Hyperlegible Next Variable', sans-serif; color: var(--tinta); }
