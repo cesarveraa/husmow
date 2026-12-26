@@ -1,6 +1,6 @@
 # Versión original de Husmow (2023)
 
-La red social con la que empezó el proyecto, hecha con MongoDB, Express, React y Node. La versión actual es [la de los carteles](../README.md).
+La red social con la que empezó el proyecto, hecha con MongoDB, Express, React y Node. La versión actual está en [la carpeta principal](../README.md).
 
 ![Inicio y chat](../docs/version-original.png)
 

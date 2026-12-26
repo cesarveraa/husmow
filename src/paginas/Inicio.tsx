@@ -1,86 +1,42 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Cartel, nombreDe, titular } from '../componentes/Cartel';
-import { Mapa } from '../componentes/Mapa';
-import { Novedad } from '../componentes/Novedad';
-import { useAvisos } from '../datos/almacen';
-import { ESPECIES, ZONAS } from '../datos/catalogo';
-import { armarNovedades } from '../datos/novedades';
+import { ESPECIES } from '../../nucleo/catalogo.ts';
+import { Compositor } from '../componentes/Compositor.tsx';
+import { MeHasVisto, Personas, TarjetaPersona } from '../componentes/Laterales.tsx';
+import { Muro } from '../componentes/Publicacion.tsx';
+import { useYo, Vacio } from '../componentes/comunes.tsx';
+
+const FILTROS: Record<string, [string, Record<string, string>]> = {
+  todo: ['Todo', {}], siguiendo: ['Siguiendo', { siguiendo: '1' }], perdidas: ['Perdidas', { tipo: 'perdida' }], encontradas: ['Encontradas', { tipo: 'encontrada' }], casa: ['Ya en casa', { tipo: 'reunida' }],
+};
 
 export function Inicio() {
-  const avisos = useAvisos();
-  const navegar = useNavigate();
-  const [filtros, setFiltros] = useSearchParams();
-  const [enMapa, setEnMapa] = useState(false);
-  const f = (k: string) => filtros.get(k) ?? '';
-  const cambiar = (k: string, v: string) => setFiltros((p) => { if (v) p.set(k, v); else p.delete(k); return p; }, { replace: true });
-
-  const visibles = avisos
-    .filter((a) => (!f('tipo') || (f('tipo') === 'reunida' ? a.reunida : a.tipo === f('tipo') && !a.reunida))
-      && (!f('especie') || a.especie === f('especie')) && (!f('zona') || a.zona === f('zona')))
-    .sort((a, b) => Number(Boolean(a.reunida)) - Number(Boolean(b.reunida)) || b.fecha.localeCompare(a.fecha));
-
+  const yo = useYo()!;
+  const [filtro, setFiltro] = useState('todo');
+  const [especie, setEspecie] = useState('');
+  const deAvisos = ['perdidas', 'encontradas', 'casa'].includes(filtro);
+  const consulta = { ...FILTROS[filtro][1], ...(deAvisos && especie && { especie }) };
   return (
-    <>
-      <title>Husmow: mascotas perdidas y encontradas</title>
-      <div className="muro">
-        <section className="portada">
-          <h1>¿La viste por tu calle?</h1>
-          <p>Avisos de mascotas perdidas y encontradas en La Paz. Si viste a alguna, abre su aviso y cuenta dónde.</p>
-          <div className="acciones">
-            <Link className="boton" to="/perdi">Perdí a mi mascota</Link>
-            <Link className="boton menta" to="/encontre">Encontré una mascota</Link>
-          </div>
-        </section>
-
+    <div className="columnas">
+      <title>Husmow</title>
+      <div className="lado solo-ancho"><TarjetaPersona persona={yo} /></div>
+      <div className="centro">
+        <h1 className="oculto">Inicio</h1>
+        <Compositor />
         <div className="filtros">
-          <label>Avisos
-            <select value={f('tipo')} onChange={(e) => cambiar('tipo', e.target.value)}>
-              <option value="">Todos</option><option value="perdida">Perdidas</option><option value="encontrada">Encontradas</option><option value="reunida">Ya en casa</option>
+          {Object.entries(FILTROS).map(([k, [texto]]) => <button key={k} type="button" aria-pressed={k === filtro} onClick={() => setFiltro(k)}>{texto}</button>)}
+          {deAvisos && (
+            <select aria-label="Animal" value={especie} onChange={(e) => setEspecie(e.target.value)}>
+              <option value="">Todos los animales</option>{Object.entries(ESPECIES).map(([v, t]) => <option key={v} value={v}>{t}</option>)}
             </select>
-          </label>
-          <label>Animal
-            <select value={f('especie')} onChange={(e) => cambiar('especie', e.target.value)}>
-              <option value="">Todos</option>{Object.entries(ESPECIES).map(([v, t]) => <option key={v} value={v}>{t}</option>)}
-            </select>
-          </label>
-          <label>Zona
-            <select value={f('zona')} onChange={(e) => cambiar('zona', e.target.value)}>
-              <option value="">Todas</option>{Object.keys(ZONAS).map((z) => <option key={z}>{z}</option>)}
-            </select>
-          </label>
-          <button type="button" className="boton blanco" aria-pressed={enMapa} onClick={() => setEnMapa(!enMapa)}>{enMapa ? 'Ver las fotos' : 'Ver en el mapa'}</button>
-          <p role="status">{visibles.length === 1 ? '1 aviso' : `${visibles.length} avisos`}</p>
+          )}
         </div>
-
-        <section className="avisos" aria-label="Avisos">
-        {visibles.length === 0 ? (
-          <div className="hoja angosta">
-            <h2>No hay avisos así</h2>
-            <p>Prueba con otra zona u otro animal, o publica el primero.</p>
-            <button type="button" className="boton" onClick={() => setFiltros({})}>Quitar los filtros</button>
-          </div>
-        ) : enMapa ? (
-          <div className="mapa-grande">
-            <Mapa nombre="Mapa de avisos" marcas={visibles.map((a) => ({
-              punto: a.punto, texto: `${titular(a)}: ${nombreDe(a)}`, clase: a.reunida ? 'reunida' : a.tipo, alElegir: () => navegar(`/aviso/${a.id}`),
-            }))} />
-          </div>
-        ) : (
-          <ul className="pared">
-            {visibles.map((a) => (
-              <li key={a.id}><Link to={`/aviso/${a.id}`}><Cartel aviso={a} /></Link></li>
-            ))}
-          </ul>
-        )}
-        </section>
-
-        <aside className="ultimo" aria-labelledby="titulo-ultimo">
-          <h2 id="titulo-ultimo">Lo último en el barrio</h2>
-          <ul>{armarNovedades(avisos).slice(0, 5).map((n) => <li key={n.id}><Novedad novedad={n} /></li>)}</ul>
-          <Link className="boton borde ancho" to="/novedades">Ver todas las novedades</Link>
-        </aside>
+        <Muro key={JSON.stringify(consulta)} consulta={consulta} vacio={<Vacio titulo="No hay publicaciones así"><p>Prueba con otro filtro o escribe la primera.</p></Vacio>} />
       </div>
-    </>
+      <div className="lado">
+        <MeHasVisto />
+        <Personas titulo="Siguiendo" direccion="/siguiendo" vacio="Todavía no sigues a nadie." />
+        <Personas titulo="Quizás conoces a" direccion="/sugeridas" />
+      </div>
+    </div>
   );
 }

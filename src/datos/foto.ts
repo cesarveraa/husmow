@@ -1,7 +1,9 @@
+import { hacer } from './pedir.ts';
+
 const LADO = 900;
 
 /** Achica la foto y le quita los datos ocultos (como la ubicación) al volver a dibujarla. */
-export async function prepararFoto(archivo: File): Promise<string> {
+async function prepararFoto(archivo: File): Promise<string> {
   let imagen: ImageBitmap;
   try {
     imagen = await createImageBitmap(archivo);
@@ -23,4 +25,10 @@ export async function prepararFoto(archivo: File): Promise<string> {
   ctx.fillRect(0, 0, lienzo.width, lienzo.height);
   ctx.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
   return lienzo.toDataURL('image/jpeg', 0.8);
+}
+
+/** Prepara la foto, la sube y devuelve su dirección. */
+export async function subirFoto(archivo: File): Promise<string> {
+  const { foto } = await hacer<{ foto: string }>('POST', '/fotos', { imagen: await prepararFoto(archivo) });
+  return foto;
 }

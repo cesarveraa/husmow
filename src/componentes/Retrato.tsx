@@ -1,6 +1,6 @@
 import { useId } from 'react';
-import { COLORES } from '../datos/catalogo';
-import type { Aspecto } from '../datos/tipos';
+import { COLORES } from '../../nucleo/catalogo.ts';
+import type { Aspecto } from '../../nucleo/tipos.ts';
 
 const TINTA = '#32104d';
 

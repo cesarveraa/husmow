@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import { useEffect, useRef } from 'react';
-import type { Punto } from '../datos/tipos';
+import type { Punto } from '../../nucleo/tipos.ts';
 
 export interface Marca { punto: Punto; texto: string; clase: string; alElegir?: () => void }
 

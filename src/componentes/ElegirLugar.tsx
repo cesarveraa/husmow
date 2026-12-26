@@ -1,6 +1,6 @@
-import { ZONAS } from '../datos/catalogo';
-import type { Punto } from '../datos/tipos';
-import { Mapa } from './Mapa';
+import { ZONAS } from '../../nucleo/catalogo.ts';
+import type { Punto } from '../../nucleo/tipos.ts';
+import { Mapa } from './Mapa.tsx';
 
 interface Props { zona: string; punto: Punto; alCambiar: (zona: string, punto: Punto) => void; ayuda: string }
 

@@ -1,0 +1,7 @@
+.git
+.env
+datos
+dist
+docs
+node_modules
+version-original

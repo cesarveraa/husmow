@@ -9,15 +9,30 @@ permissions:
 jobs:
   probar:
     runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        ports: ['27017:27017']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
+      - name: Pruebas en memoria y en MongoDB
+        run: npm test
+        env:
+          MONGO_PRUEBAS: mongodb://127.0.0.1:27017
       - run: npm run build
+      - name: Dos personas en el navegador
+        run: |
+          npm run ejemplos
+          npm start &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:3001/salud
+          npm run test:navegador
+      - name: Demostración para GitHub Pages
+        run: npm run build:demo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

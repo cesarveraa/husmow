@@ -1,14 +1,13 @@
 /* Al imprimir queda solo el cartel, en una hoja y con todas sus tiritas. */
 @media print {
   @page { margin: 1cm; }
-  body, #raiz { background: #fff; min-height: 0; display: block; }
-  .cabecera, .pie, .no-imprimir, dialog { display: none !important; }
-  main, .detalle, .columna-cartel { display: block; padding: 0; margin: 0; max-width: none; }
-  .cartel.grande { filter: none; outline: 1px dashed var(--gris); border-radius: 0; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .grande .figura { aspect-ratio: auto; height: 9.5cm; }
+  body { background: #fff; min-height: 0; }
+  .no-imprimir, .dicho, dialog { display: none !important; }
+  main, .aviso, .columna-cartel { display: block; padding: 0; margin: 0; }
+  .cartel { outline: 1px dashed #858585; border-radius: 0; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .figura { aspect-ratio: auto; height: 9.5cm; }
   .tiritas .arrancada { clip-path: none; }
   .tiritas .arrancada * { visibility: visible; }
-  .grande .titular { font-size: 2.6rem; }
-  .tiritas { gap: 0; }
-  .tiritas > span { border-radius: 0; outline: 1px dashed var(--gris); }
+  .cartel .titular { font-size: 2.4rem; }
+  .tiritas > span { outline: 1px dashed #858585; }
 }

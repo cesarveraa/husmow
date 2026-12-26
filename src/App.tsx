@@ -1,54 +1,54 @@
 import { useEffect } from 'react';
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { Acerca } from './paginas/Acerca';
-import { Detalle } from './paginas/Detalle';
-import { FormularioFicha, MisMascotas } from './paginas/MisMascotas';
-import { Inicio } from './paginas/Inicio';
-import { Novedades } from './paginas/Novedades';
-import { Publicar } from './paginas/Publicar';
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import type { Yo } from '../nucleo/tipos.ts';
+import { Barra } from './componentes/Barra.tsx';
+import { Dicho, Espera, Vacio, YoContexto } from './componentes/comunes.tsx';
+import { escuchar, refrescar, useDatos } from './datos/pedir.ts';
+import { Ajustes } from './paginas/Ajustes.tsx';
+import { Detalle } from './paginas/Detalle.tsx';
+import { Entrar } from './paginas/Entrar.tsx';
+import { Acerca, Ayuda } from './paginas/Informacion.tsx';
+import { Inicio } from './paginas/Inicio.tsx';
+import { MapaDeAvisos } from './paginas/MapaDeAvisos.tsx';
+import { EditarMascota, Mascota } from './paginas/Mascota.tsx';
+import { Mensajes } from './paginas/Mensajes.tsx';
+import { NuevoAviso } from './paginas/NuevoAviso.tsx';
+import { Perfil } from './paginas/Perfil.tsx';
 
 export function App() {
+  const { datos: yo, error } = useDatos<Yo | null>('/yo');
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const id = yo?.id;
+  useEffect(() => (id ? escuchar(refrescar) : undefined), [id]);
 
+  if (yo === undefined) return <main className="columnas una"><Espera error={error} alto={20} /></main>;
+  // Quien no entró puede mirar los avisos. Para lo demás se le pide la cuenta y luego sigue donde estaba.
+  if (!yo && !/^\/(publicacion\/|mapa|ayuda|acerca)/.test(pathname)) return <><Entrar registro={pathname === '/registro'} /><Dicho /></>;
   return (
-    <>
-      <header className="cabecera"><div>
-        <Link to="/" className="marca"><img src="./icono.svg" alt="" width="38" height="38" />Husmow</Link>
-        <nav aria-label="Principal">
-          <NavLink to="/" end>Avisos</NavLink>
-          <NavLink to="/novedades">Novedades</NavLink>
-          <NavLink to="/mis-mascotas">Mis mascotas</NavLink>
-          <NavLink to="/acerca">Cómo funciona</NavLink>
-        </nav>
-      </div></header>
-      <main>
+    <YoContexto value={yo}>
+      <Barra />
+      <main key={yo?.id}>
         <Routes>
-          <Route path="/" element={<Inicio />} />
-          <Route path="/aviso/:id" element={<Detalle key={pathname} />} />
-          <Route path="/perdi" element={<Publicar key="perdida" tipo="perdida" />} />
-          <Route path="/encontre" element={<Publicar key="encontrada" tipo="encontrada" />} />
-          <Route path="/novedades" element={<Novedades />} />
-          <Route path="/mis-mascotas" element={<MisMascotas />} />
-          <Route path="/mis-mascotas/:id" element={<FormularioFicha key={pathname} />} />
+          <Route path="/publicacion/:id" element={<Detalle />} />
+          <Route path="/mapa" element={<MapaDeAvisos />} />
+          <Route path="/ayuda" element={<Ayuda />} />
           <Route path="/acerca" element={<Acerca />} />
-          <Route path="*" element={<NoExiste />} />
+          <Route path="/" element={<Inicio />} />
+          <Route path="/perfil/:id" element={<Perfil />} />
+          <Route path="/mascota/nueva" element={<EditarMascota />} />
+          <Route path="/mascota/:id" element={<Mascota />} />
+          <Route path="/mascota/:id/editar" element={<EditarMascota />} />
+          <Route path="/aviso/perdida" element={<NuevoAviso tipo="perdida" />} />
+          <Route path="/aviso/encontrada" element={<NuevoAviso tipo="encontrada" />} />
+          <Route path="/mensajes/:id?" element={<Mensajes />} />
+          <Route path="/ajustes" element={<Ajustes />} />
+          <Route path="/entrar" element={<Navigate to="/" replace />} />
+          <Route path="/registro" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<div className="columnas una"><Vacio titulo="No encontramos esta página"><Link className="boton" to="/">Ir al inicio</Link></Vacio></div>} />
         </Routes>
       </main>
-      <footer className="pie">
-        <p>Esto es una demostración: las mascotas y las personas son inventadas, y lo que publiques queda solo en este navegador.</p>
-      </footer>
-    </>
-  );
-}
-
-export function NoExiste() {
-  return (
-    <section className="hoja angosta">
-      <title>Aviso no encontrado | Husmow</title>
-      <h1>Este aviso no está aquí</h1>
-      <p>Puede que lo hayan borrado, o que se haya publicado desde otro navegador.</p>
-      <Link className="boton" to="/">Ver todos los avisos</Link>
-    </section>
+      <Dicho />
+    </YoContexto>
   );
 }

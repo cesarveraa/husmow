@@ -1,0 +1,32 @@
+# Todo Husmow: la página, el servidor y la base de datos.
+services:
+  husmow:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PUERTO_LOCAL:-3001}:3001"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/husmow
+      # Detrás de un dominio con HTTPS: HTTPS=1 e INTERMEDIOS=1.
+      HTTPS: ${HTTPS:-0}
+      INTERMEDIOS: ${INTERMEDIOS:-0}
+    volumes:
+      - fotos:/datos
+
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - base:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  fotos:
+  base:

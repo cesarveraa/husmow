@@ -1,13 +1,13 @@
 import type { ChangeEvent, ReactNode } from 'react';
-import { COLORES, COLORES_DE, ESPECIES, OREJAS, PATRONES, SEXOS, TAMANOS } from '../datos/catalogo';
-import { prepararFoto } from '../datos/foto';
-import type { Color, Especie, Ficha } from '../datos/tipos';
+import { COLORES, COLORES_DE, ESPECIES, OREJAS, PATRONES, SEXOS, TAMANOS } from '../../nucleo/catalogo.ts';
+import { subirFoto } from '../datos/foto.ts';
+import type { Color, Especie, Senas as Datos } from '../../nucleo/tipos.ts';
 
-type DatosSenas = Pick<Ficha, 'especie' | 'color' | 'color2' | 'patron' | 'orejas' | 'tamano' | 'sexo' | 'foto'>;
+type DatosSenas = Datos & { foto?: string };
 
 interface Props { valor: DatosSenas; alCambiar: (cambio: Partial<DatosSenas>) => void; alFallar: (error: string) => void }
 
-/** Las señas de la mascota. Las usan los avisos y las fichas. */
+/** Las señas de la mascota. Las usan los avisos y los perfiles. */
 export function Senas({ valor: b, alCambiar: poner, alFallar: setError }: Props) {
   function cambiarEspecie(especie: Especie) {
     const colores = COLORES_DE[especie];
@@ -24,7 +24,7 @@ export function Senas({ valor: b, alCambiar: poner, alFallar: setError }: Props)
     e.target.value = '';
     if (!archivo) return;
     try {
-      poner({ foto: await prepararFoto(archivo) });
+      poner({ foto: await subirFoto(archivo) });
       setError('');
     } catch (err) {
       setError((err as Error).message);
@@ -44,7 +44,7 @@ export function Senas({ valor: b, alCambiar: poner, alFallar: setError }: Props)
       <div className="foto-campo">
         <label className="boton borde">{b.foto ? 'Cambiar foto' : 'Subir una foto'}<input type="file" accept="image/*" onChange={elegirFoto} /></label>
         {b.foto && <button type="button" className="boton borde" onClick={() => poner({ foto: undefined })}>Usar el dibujo</button>}
-        <p className="ayuda">Si no tienes foto, el cartel usa el dibujo que armas aquí.</p>
+        <p className="ayuda">Si no tienes foto, se usa el dibujo que armas aquí.</p>
       </div>
     </fieldset>
   );

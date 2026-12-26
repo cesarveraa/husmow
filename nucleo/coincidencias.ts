@@ -1,5 +1,8 @@
-import { diasEntre } from './fechas';
-import type { Aviso, Color, Punto } from './tipos';
+import { diasEntre } from './fechas.ts';
+import type { Aviso, Color, Punto } from './tipos.ts';
+
+/** Un aviso con los lugares donde alguien vio a la mascota. */
+export type Comparable = Omit<Aviso, 'atentos' | 'contacto' | 'nombre' | 'zona'> & { vistas: Punto[] };
 
 /** Colores que la gente suele confundir, sobre todo de noche o en una foto. */
 const PARECIDOS: Color[][] = [['cafe', 'canela'], ['canela', 'crema'], ['canela', 'naranja'], ['blanco', 'crema'], ['negro', 'gris'], ['cafe', 'negro'], ['verde', 'amarillo']];
@@ -8,7 +11,6 @@ const DISTANCIA_MAXIMA = 6;
 export const MINIMO = 55;
 
 export interface Coincidencia {
-  aviso: Aviso;
   puntos: number;
   motivos: string[];
 }
@@ -26,13 +28,13 @@ export function enTexto(km: number): string {
 }
 
 const parecidos = (a: Color, b: Color) => PARECIDOS.some((par) => par.includes(a) && par.includes(b));
-const principales = (a: Aviso) => (a.patron === 'liso' ? [a.color] : [a.color, a.color2]);
+const principales = (a: Comparable) => (a.patron === 'liso' ? [a.color] : [a.color, a.color2]);
 
 /**
  * Compara una mascota perdida con una encontrada y da de 0 a 100 puntos,
  * con los motivos en palabras. Devuelve null si no pueden ser la misma.
  */
-export function comparar(a: Aviso, b: Aviso): Omit<Coincidencia, 'aviso'> | null {
+export function comparar(a: Comparable, b: Comparable): Coincidencia | null {
   if (a.tipo === b.tipo || a.especie !== b.especie || a.reunida || b.reunida) return null;
   const [perdida, encontrada] = a.tipo === 'perdida' ? [a, b] : [b, a];
   const dias = diasEntre(perdida.fecha, encontrada.fecha);
@@ -70,7 +72,7 @@ export function comparar(a: Aviso, b: Aviso): Omit<Coincidencia, 'aviso'> | null
   if (a.sexo !== 'no se sabe' && b.sexo !== 'no se sabe') puntos += a.sexo === b.sexo ? 5 : -15;
 
   // También cuenta dónde la vieron, no solo dónde se perdió.
-  const lugares = [perdida.punto, ...perdida.respuestas.flatMap((r) => (r.punto ? [r.punto] : []))];
+  const lugares = [perdida.punto, ...perdida.vistas];
   const distancias = lugares.map((p) => distancia(p, encontrada.punto));
   const km = Math.min(...distancias);
   puntos += 25 * Math.max(0, 1 - km / DISTANCIA_MAXIMA);
@@ -83,7 +85,8 @@ export function comparar(a: Aviso, b: Aviso): Omit<Coincidencia, 'aviso'> | null
   return { puntos: Math.min(100, Math.max(0, Math.round(puntos))), motivos };
 }
 
-export function buscarCoincidencias(aviso: Aviso, todos: Aviso[]): Coincidencia[] {
+/** Las tres más parecidas de una lista, de mayor a menor. */
+export function buscarCoincidencias<T extends Comparable>(aviso: Comparable, todos: T[]): (Coincidencia & { aviso: T })[] {
   return todos
     .flatMap((otro) => {
       const r = comparar(aviso, otro);

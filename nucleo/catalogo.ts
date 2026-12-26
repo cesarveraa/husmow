@@ -1,4 +1,4 @@
-import type { Color, Especie, Orejas, Patron, Punto, Sexo, Tamano } from './tipos';
+import type { Color, Especie, Orejas, Patron, Punto, Sexo, Tamano } from './tipos.ts';
 
 export const ESPECIES: Record<Especie, string> = { perro: 'Perro', gato: 'Gato', conejo: 'Conejo', loro: 'Loro' };
 export const PATRONES: Record<Patron, string> = { liso: 'Un solo color', manchas: 'Con manchas', pecho: 'Cara y pecho de otro color', rayas: 'Con rayas' };
