@@ -6,7 +6,8 @@
   main, .detalle, .columna-cartel { display: block; padding: 0; margin: 0; max-width: none; }
   .cartel.grande { filter: none; outline: 1px dashed var(--gris); border-radius: 0; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .grande .figura { aspect-ratio: auto; height: 9.5cm; }
-  .tiritas .arrancada { clip-path: none; color: var(--letra); }
+  .tiritas .arrancada { clip-path: none; }
+  .tiritas .arrancada * { visibility: visible; }
   .grande .titular { font-size: 2.6rem; }
   .tiritas { gap: 0; }
   .tiritas > span { border-radius: 0; outline: 1px dashed var(--gris); }

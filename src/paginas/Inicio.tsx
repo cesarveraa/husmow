@@ -25,16 +25,15 @@ export function Inicio() {
       <title>Husmow: mascotas perdidas y encontradas</title>
       <div className="muro">
         <section className="portada">
-          <img src="./icono.svg" alt="" width="56" height="56" />
           <h1>¿La viste por tu calle?</h1>
-          <p>Avisos de mascotas perdidas y encontradas en La Paz. Si viste a alguna, arranca una tirita de su cartel y cuéntalo.</p>
+          <p>Avisos de mascotas perdidas y encontradas en La Paz. Si viste a alguna, abre su aviso y cuenta dónde.</p>
           <div className="acciones">
             <Link className="boton" to="/perdi">Perdí a mi mascota</Link>
             <Link className="boton menta" to="/encontre">Encontré una mascota</Link>
           </div>
         </section>
 
-        <div className="filtros hoja">
+        <div className="filtros">
           <label>Avisos
             <select value={f('tipo')} onChange={(e) => cambiar('tipo', e.target.value)}>
               <option value="">Todos</option><option value="perdida">Perdidas</option><option value="encontrada">Encontradas</option><option value="reunida">Ya en casa</option>
@@ -50,7 +49,7 @@ export function Inicio() {
               <option value="">Todas</option>{Object.keys(ZONAS).map((z) => <option key={z}>{z}</option>)}
             </select>
           </label>
-          <button type="button" className="boton blanco" aria-pressed={enMapa} onClick={() => setEnMapa(!enMapa)}>{enMapa ? 'Ver carteles' : 'Ver en el mapa'}</button>
+          <button type="button" className="boton blanco" aria-pressed={enMapa} onClick={() => setEnMapa(!enMapa)}>{enMapa ? 'Ver las fotos' : 'Ver en el mapa'}</button>
           <p role="status">{visibles.length === 1 ? '1 aviso' : `${visibles.length} avisos`}</p>
         </div>
 
@@ -76,7 +75,7 @@ export function Inicio() {
         )}
         </section>
 
-        <aside className="ultimo hoja" aria-labelledby="titulo-ultimo">
+        <aside className="ultimo" aria-labelledby="titulo-ultimo">
           <h2 id="titulo-ultimo">Lo último en el barrio</h2>
           <ul>{armarNovedades(avisos).slice(0, 5).map((n) => <li key={n.id}><Novedad novedad={n} /></li>)}</ul>
           <Link className="boton borde ancho" to="/novedades">Ver todas las novedades</Link>

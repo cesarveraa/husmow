@@ -2,11 +2,11 @@
 
 Avisos de mascotas perdidas y encontradas. El nombre viene de **«Have U Seen Me-ow?»**.
 
-Cada aviso es un cartel de los que se pegan en la calle, con tiritas para arrancar. Si viste a la mascota, arrancas una y cuentas dónde; el lugar se suma a su recorrido en el mapa.
+Un muro de fotos con las mascotas que se buscan y las que alguien encontró. Al abrir un aviso está su cartel, como los que se pegan en la calle, con tiritas para arrancar: si la viste, arrancas una y cuentas dónde, y el lugar se suma a su recorrido en el mapa.
 
 **[Ver la demostración](https://cesarveraa.github.io/husmow/)** (con mascotas y personas inventadas)
 
-![Pared de avisos](docs/inicio.png)
+![Muro de avisos](docs/inicio.png)
 
 ## Qué se puede hacer
 
@@ -14,7 +14,7 @@ Cada aviso es un cartel de los que se pegan en la calle, con tiritas para arranc
 - **Avisar que la viste**, marcando el lugar en el mapa.
 - **Ver avisos parecidos**, con los motivos de cada coincidencia.
 - **Imprimir el cartel** en una hoja, con las tiritas y el contacto.
-- **Filtrar** por tipo, animal y zona, en carteles o en el mapa.
+- **Filtrar** por tipo, animal y zona, en fotos o en el mapa.
 - **Conversar en cada aviso**, para dejar una pista u organizar la búsqueda, y marcar «Estoy atento».
 - **Ver las novedades del barrio**: se perdió, la vieron, alguien escribió, volvió a casa. Salen solas de los avisos.
 - **Guardar la ficha de tu mascota** antes de que se pierda. Si pasa, su cartel ya viene lleno.
@@ -95,7 +95,22 @@ version-original/  la red social de 2023, con su servidor y su chat
 
 Husmow empezó en 2023 como proyecto de la universidad: una red social con perfiles de mascotas, publicaciones, comentarios y chat, hecha con MongoDB, Express, React y Node. En 2024 se presentó en la FUNCTEC, la feria de ciencia y tecnología de la UCB. Ese código está en [`version-original/`](version-original/) y todavía se puede correr.
 
-Esta versión se queda con lo que ayuda a encontrar a una mascota: el muro pasó a ser las novedades del barrio, los perfiles son fichas que se convierten en cartel, y los comentarios son la conversación de cada aviso. Se agregó un diseño nuevo, los dibujos, el recorrido en el mapa, las coincidencias y el cartel para imprimir.
+Esta versión se queda con lo que ayuda a encontrar a una mascota: el muro pasó a ser las novedades del barrio, los perfiles son fichas que se convierten en cartel, y los comentarios son la conversación de cada aviso. Se agregó un diseño nuevo con las fotos por delante, los dibujos, el recorrido en el mapa, las coincidencias y el cartel para imprimir.
+
+## Fotos
+
+Las fotos de los avisos de ejemplo son de dominio público (CC0). Los nombres y las historias son inventados.
+
+| Aviso | Origen |
+| --- | --- |
+| Toby | [rawpixel](https://www.rawpixel.com/image/6038754/photo-image-background-public-domain-dog) |
+| Perro de Obrajes | [rawpixel](https://www.rawpixel.com/image/6064399/free-public-domain-cc0-photo) |
+| Canela | [rawpixel](https://www.rawpixel.com/image/5975211/brown-dog-with-snow-his-nose) |
+| Luna | [Raffael Herrmann, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Panting-dog-No.3.jpg) |
+| Mishi | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Orange_tabby_cat-932269.jpg) |
+| Gata de San Pedro | [Wilfredo Rodríguez, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_in_Quebec_city.jpg) |
+| Conejo de Los Pinos | [Joselodos, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:White_rabbit_with_blue_eyes_on_a_rock.jpg) |
+| Paco | [StockSnap](https://stocksnap.io/photo/FE9E922C69) |
 
 ## Límites
 

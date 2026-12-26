@@ -26,6 +26,7 @@ export function aspectoEnTexto(a: DatosCartel): string {
 
 interface Props { aviso: DatosCartel; grande?: boolean; alArrancar?: () => void }
 
+/** En el muro es una foto con su nombre encima; en su propia página, el cartel completo con las tiritas. */
 export function Cartel({ aviso: a, grande = false, alArrancar }: Props) {
   const arrancadas = Math.min(TIRITAS - 1, (a.respuestas ?? []).filter((r) => a.tipo === 'encontrada' || r.punto).length);
   const accion = a.tipo === 'perdida' ? 'La vi' : 'Es mía';
@@ -35,7 +36,7 @@ export function Cartel({ aviso: a, grande = false, alArrancar }: Props) {
       {Array.from({ length: TIRITAS }, (_, i) => (
         // Cada avistamiento se lleva una tirita, desde los bordes hacia adentro.
         <span key={i} className={(i < TIRITAS / 2 ? 2 * i : 2 * (TIRITAS - 1 - i) + 1) < arrancadas ? 'arrancada' : ''}>
-          <b>{accion}</b>{grande && <small>{a.contacto}</small>}
+          <b>{accion}</b><small>{a.contacto}</small>
         </span>
       ))}
     </span>
@@ -46,8 +47,10 @@ export function Cartel({ aviso: a, grande = false, alArrancar }: Props) {
       <div className="figura">
         {a.foto ? <img src={a.foto} alt={`Foto de ${nombreDe(a)}`} /> : <Retrato {...a} titulo={`Dibujo de ${nombreDe(a)}: ${ESPECIES[a.especie].toLowerCase()} ${aspectoEnTexto(a)}`} />}
       </div>
-      <Titulo className="nombre">{nombreDe(a)}</Titulo>
-      <p className="lugar">{a.zona}, {a.reunida ? `volvió ${haceCuanto(a.reunida)}` : haceCuanto(a.fecha)}</p>
+      <div className="pie-foto">
+        <Titulo className="nombre">{nombreDe(a)}</Titulo>
+        <p className="lugar">{a.zona}, {a.reunida ? `volvió ${haceCuanto(a.reunida)}` : haceCuanto(a.fecha)}</p>
+      </div>
       {grande && (
         <>
           <p className="descripcion">{a.descripcion}</p>
@@ -59,7 +62,7 @@ export function Cartel({ aviso: a, grande = false, alArrancar }: Props) {
           </dl>
         </>
       )}
-      {!a.reunida && (alArrancar
+      {grande && !a.reunida && (alArrancar
         ? <button type="button" className="arrancar" onClick={alArrancar} aria-label={`${accion}: responder al aviso de ${nombreDe(a)}`}>{tiras}</button>
         : tiras)}
     </div>

@@ -1,18 +1,18 @@
-/* Tres columnas, como en la primera versión: qué buscar, los avisos y lo que pasa en el barrio. */
-.muro { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 20rem; grid-template-areas: 'filtros portada ultimo' 'filtros avisos ultimo'; grid-template-rows: auto 1fr; gap: 1.3rem; align-items: start; }
-.portada { grid-area: portada; background: var(--papel); border-radius: 18px; box-shadow: var(--sombra); padding: 1.6rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1.2rem; align-items: center; }
-.portada img { grid-row: 1 / 3; align-self: start; }
-.portada p { color: var(--gris); max-width: 38rem; }
-.portada .acciones { grid-column: 2; margin-top: .8rem; }
+/* El muro de fotos a la izquierda y lo que pasa en el barrio a la derecha. */
+.muro { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; grid-template-areas: 'portada portada' 'filtros ultimo' 'avisos ultimo'; grid-template-rows: auto auto 1fr; gap: 1rem 3rem; align-items: start; }
+.portada { grid-area: portada; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 2rem; align-items: end; padding-bottom: .8rem; }
+.portada h1 { font-size: clamp(2.5rem, 6.4vw, 5rem); line-height: .98; letter-spacing: -.04em; grid-column: 1 / -1; }
+.portada p { color: var(--gris); font-size: 1.12rem; max-width: 38rem; }
 .avisos { grid-area: avisos; }
 
-.filtros { grid-area: filtros; position: sticky; top: 5.6rem; display: grid; gap: 1rem; }
-.filtros p { color: var(--gris); text-align: center; }
+.filtros { grid-area: filtros; display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; }
+.filtros label { flex: 1 1 8rem; max-width: 12rem; }
+.filtros p { color: var(--gris); margin-left: auto; align-self: center; }
 
-.detalle { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.detalle { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .columna-cartel { display: grid; gap: 1.1rem; }
 .aviso-estado { color: var(--morado); font-weight: 500; overflow-wrap: anywhere; }
-.columna-datos { display: grid; gap: 1.3rem; }
+.columna-datos { display: grid; gap: 1.8rem; }
 .columna-datos .hoja { display: grid; gap: 1rem; justify-items: start; }
 .columna-datos .mapa, .recorrido, .coincidencias { width: 100%; }
 
@@ -25,15 +25,14 @@
 .coincidencias li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.4rem; align-items: center; }
 .coincidencias li > a { text-decoration: none; }
 .coincidencias li > div { display: grid; gap: .7rem; justify-items: start; }
-.coincidencias .cartel { --alto: 0px; }
-.coincidencias .tiritas { display: none; }
 .coincidencias .titular { font-size: .85rem; left: .5rem; top: .5rem; }
-.coincidencias .nombre { font-size: 1.05rem; }
+.coincidencias .cartel .nombre { font-size: 1.1rem; }
+.coincidencias .pie-foto { padding: 3rem .8rem .7rem; }
 .coincidencias .lugar { font-size: .94rem; }
-.parecido strong { font-size: 2.6rem; line-height: 1; color: var(--morado); }
+.parecido strong { font-size: 3.4rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--morado); }
 
 .publicar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 1.5rem; align-items: start; }
-.publicar aside { position: sticky; top: 5.6rem; }
+.publicar aside { position: sticky; top: 5.6rem; border: 0; padding: 0; }
 .publicar .grande .figura { aspect-ratio: 6 / 5; }
 .publicar form { display: grid; gap: 2rem; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1.1rem; }
@@ -43,7 +42,7 @@ form > fieldset > legend { font-size: 1.2rem; font-weight: 600; line-height: 1.2
 .grupo > div { display: flex; flex-wrap: wrap; gap: .5rem; }
 .ficha { position: relative; }
 .ficha input { position: absolute; inset: 0; opacity: 0; min-height: 0; height: 100%; cursor: pointer; }
-.ficha span { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .3rem 1.1rem; border-radius: 99px; background: #f0eef2; }
+.ficha span { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .3rem 1.1rem; border-radius: 8px; background: var(--campo); }
 .ficha i { width: 1.3rem; height: 1.3rem; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #8b8294; }
 .ficha input:checked + span { background: var(--morado); color: #fff; }
 .ficha input:focus-visible + span { outline: 3px solid var(--morado); outline-offset: 3px; }
@@ -54,21 +53,20 @@ form > fieldset > legend { font-size: 1.2rem; font-weight: 600; line-height: 1.2
 .lugar-campo .mapa { height: 16rem; }
 
 @media (max-width: 75rem) {
-  .muro { grid-template-columns: 14rem minmax(0, 1fr); grid-template-areas: 'filtros portada' 'filtros avisos' '. ultimo'; grid-template-rows: auto; }
+  .muro { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'portada' 'filtros' 'avisos' 'ultimo'; grid-template-rows: auto; }
+  .portada { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 60rem) {
   .detalle, .publicar { grid-template-columns: minmax(0, 1fr); }
   .columna-cartel, .publicar aside { max-width: 30rem; width: 100%; margin-inline: auto; position: static; }
 }
 @media (max-width: 48rem) {
-  .muro { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'portada' 'filtros' 'avisos' 'ultimo'; }
-  .filtros { position: static; grid-template-columns: 1fr 1fr; align-items: end; gap: .8rem; }
+  .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .filtros label { max-width: none; }
   .filtros .boton { padding-inline: .4rem; }
-  .filtros p { grid-column: 1 / -1; }
+  .filtros p { grid-column: 1 / -1; margin: 0; }
 }
 @media (max-width: 34rem) {
-  .portada img { grid-row: auto; width: 44px; height: 44px; align-self: center; }
-  .portada p, .portada .acciones { grid-column: 1 / -1; }
   .portada .boton { flex: 1 1 100%; }
   .coincidencias li { grid-template-columns: 1fr; }
   .coincidencias li > a { max-width: 13rem; }

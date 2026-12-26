@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
-import '@fontsource-variable/rubik/wght.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
 import 'leaflet/dist/leaflet.css';
 import './estilos/base.css';
 import './estilos/cartel.css';
